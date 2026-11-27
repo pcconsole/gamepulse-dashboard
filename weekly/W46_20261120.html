@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>端主行业周报 · W46 · v2</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1e3a5f; --ink-2:#2c4a6e; --ink-dim:#4a5c6e; --ink-ghost:#6f7f8e; --red:#c85a4a; --red-dim:#a0483b; --red-bg:#f5e0db; --gold:#8b6914; --gold-bg:#ede4cf; --green:#3d6b57; --green-bg:#dde7e0; --bg:#f4f6f9; --rule:#d5dce3; --rule-dim:#e5e9ee; --s2:#eef1f5; --sony:#003087; --xbox:#107c10; --nin:#c8102e; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:#c8ced6; font-family:'Microsoft YaHei','微软雅黑',-apple-system,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  .page { width:430px; max-width:100%; margin:0 auto; background:var(--bg); color:var(--ink); overflow:hidden; }
+  .num { font-family:'IBM Plex Mono',Consolas,'Microsoft YaHei',monospace; font-weight:800; white-space:nowrap; }
+  .up { color:var(--red-dim); } .dn { color:var(--green); }
+
+  .hero { background:linear-gradient(135deg,#16283f 0%,#24405f 55%,#2c4a6e 100%); color:#fff; padding:15px 18px 15px; position:relative; }
+  .hero::after { content:''; position:absolute; left:0; right:0; bottom:0; height:4px; background:linear-gradient(90deg,var(--red),var(--gold)); }
+  .hero .br { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.28em; color:#e0a56a; font-weight:700; }
+  .hero h1 { font-size:20px; font-weight:800; margin-top:4px; }
+  .hero .mt { font-family:'IBM Plex Mono',monospace; font-size:11px; color:rgba(255,255,255,.68); margin-top:3px; letter-spacing:.04em; }
+  .h3n { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:11px; }
+  .h3n > div { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); border-radius:6px; padding:7px 4px 6px; text-align:center; }
+  .h3n .v { font-size:22px; color:#f3cf7a; line-height:1.1; }
+  .h3n .l { font-size:11px; color:rgba(255,255,255,.82); margin-top:3px; line-height:1.4; }
+  .hero .one { margin-top:8px; font-size:13px; line-height:1.55; color:rgba(255,255,255,.92); }
+  .hero .one b { color:#fff; border-bottom:2px solid rgba(232,184,74,.6); }
+
+  .sec { padding:11px 16px 10px; }
+  .sec + .sec { border-top:6px solid #e2e7ed; }
+  .sh { display:flex; align-items:baseline; gap:9px; padding-bottom:5px; margin-bottom:8px; border-bottom:2px solid var(--ink); position:relative; }
+  .sh::after { content:''; position:absolute; left:0; bottom:-2px; width:44px; height:2px; background:var(--red); }
+  .sh .n { font-family:'IBM Plex Mono',monospace; font-size:22px; font-weight:800; color:var(--red); line-height:1; }
+  .sh .t { font-size:17px; font-weight:800; flex:1; line-height:1.3; }
+  .sh .t em { display:block; font-style:normal; font-size:12px; font-weight:600; color:var(--red-dim); margin-top:2px; }
+
+  .kc { background:linear-gradient(135deg,#1e3a5f,#263f5e); border-left:4px solid var(--gold); border-radius:5px; padding:9px 11px; color:rgba(255,255,255,.94); margin-bottom:4px; }
+  .kc-lead { font-size:13px; font-weight:700; line-height:1.55; }
+  .kc-lead b { color:#f3cf7a; }
+  .kc-side { display:flex; gap:8px; margin-top:5px; background:rgba(255,255,255,.07); border-radius:4px; padding:5px 8px; font-size:12px; line-height:1.5; }
+  .kc-side .k { flex:none; width:30px; font-weight:800; color:#e8b84a; }
+  .verdict { background:linear-gradient(135deg,#1e3a5f,#263f5e); border-left:4px solid var(--gold); border-radius:5px; padding:7px 11px; color:rgba(255,255,255,.94); font-size:13px; font-weight:700; line-height:1.55; margin-bottom:8px; }
+  .verdict b { color:#f3cf7a; }
+
+  .sub-step { display:flex; align-items:center; gap:8px; margin:11px 0 6px; padding:6px 10px; background:linear-gradient(90deg,rgba(30,58,95,.10),rgba(30,58,95,0)); border-left:4px solid var(--red); border-radius:0 6px 6px 0; }
+  .sub-step .sn { font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:800; color:#fff; background:var(--red); min-width:21px; height:21px; border-radius:5px; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+  .sub-step .stt { font-size:14px; font-weight:800; color:var(--ink); line-height:1.35; flex:1; }
+  .sub-step .stt em { font-style:normal; font-weight:600; color:var(--ink-ghost); font-size:11px; margin-left:4px; white-space:nowrap; }
+  .sub-step.sony { border-left-color:var(--sony); } .sub-step.sony .sn { background:var(--sony); }
+  .sub-step.xbox { border-left-color:var(--xbox); } .sub-step.xbox .sn { background:var(--xbox); }
+  .sub-step.nin { border-left-color:var(--nin); } .sub-step.nin .sn { background:var(--nin); }
+
+  .k4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; }
+  .k4 > div { background:#fff; border:1px solid var(--rule-dim); border-radius:6px; padding:6px 3px 5px; text-align:center; }
+  .k4 .v { font-size:18px; line-height:1.15; }
+  .k4 .l { font-size:11px; color:var(--ink-dim); line-height:1.35; margin-top:2px; }
+  .txt { font-size:13px; line-height:1.6; color:var(--ink-dim); margin-top:6px; }
+  .txt b { color:var(--ink); }
+  .note { font-size:11px; line-height:1.55; color:var(--ink-ghost); margin-top:5px; }
+
+  .mg { margin-top:7px; background:#fff; border:1px solid var(--rule-dim); border-radius:6px; padding:6px 9px 5px; }
+  .pl { font-size:13px; line-height:1.6; color:var(--ink-dim); }
+  .pl b { color:var(--ink); }
+  .pl b.up { color:var(--red-dim); }
+  .mg-h { font-size:12px; font-weight:800; color:var(--ink-dim); margin-bottom:4px; }
+  .mg-r { display:grid; grid-template-columns:52px minmax(0,1fr) 44px; gap:6px; align-items:center; margin-bottom:3px; font-size:12px; }
+  .mg-r .k { color:var(--ink-dim); font-weight:700; }
+  .mg-r .tr { height:10px; background:var(--s2); border-radius:3px; overflow:hidden; }
+  .mg-r .tr div { height:100%; border-radius:3px; }
+  .mg-r .v { text-align:right; font-size:12px; }
+
+  .pf-bar { display:flex; height:38px; border-radius:4px; overflow:hidden; color:#fff; }
+  .pf-bar > div { display:flex; flex-direction:column; align-items:center; justify-content:center; white-space:nowrap; line-height:1.2; }
+  .pf-bar b { font-family:'IBM Plex Mono','Microsoft YaHei',monospace; font-size:13px; font-weight:800; }
+  .pf-bar i { font-style:normal; font-size:11px; opacity:.9; }
+  .htl { position:relative; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); margin-top:9px; }
+  .htl::before { content:''; position:absolute; left:10%; right:10%; top:22px; height:2px; background:var(--rule); }
+  .htl > div { position:relative; text-align:center; padding:0 2px; }
+  .htl .d { font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:700; color:var(--ink-ghost); height:15px; }
+  .htl .dot { width:12px; height:12px; border-radius:50%; margin:1px auto 4px; background:#9aa8b6; border:2px solid var(--bg); position:relative; }
+  .htl .hot .dot { background:var(--red); }
+  .htl .fut .dot { background:var(--bg); border:2px dashed var(--ink-ghost); }
+  .htl .v { font-size:13px; color:var(--ink); }
+  .htl .hot .v { color:var(--red-dim); }
+  .htl .l { font-size:11px; line-height:1.35; color:var(--ink-dim); }
+
+  .mh { font-size:12px; font-weight:800; color:var(--ink-dim); margin:9px 0 5px; display:flex; align-items:center; gap:6px; }
+  .mh:first-of-type { margin-top:2px; }
+  .mh::before { content:''; width:4px; height:13px; background:var(--red); border-radius:2px; }
+  .ev-line { background:#fff; border:1px solid var(--rule-dim); border-radius:5px; padding:6px 10px; margin-bottom:5px; font-size:13px; line-height:1.55; }
+  .ev-head { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .ev-head .d { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-ghost); font-weight:700; }
+  .ev-head strong { font-size:13px; font-weight:800; color:var(--ink); }
+  .ev-body { color:var(--ink-dim); margin-top:1px; }
+  .ev-body ul { list-style:none; }
+  .ev-body li { position:relative; padding-left:10px; }
+  .ev-body li::before { content:''; position:absolute; left:0; top:9px; width:4px; height:4px; border-radius:50%; background:var(--ink-ghost); }
+  .ev-body b { color:var(--ink); font-family:'IBM Plex Mono','Microsoft YaHei',monospace; }
+  .tg { font-size:11px; font-weight:700; padding:1px 6px; border-radius:2px; }
+  .tg-r { background:var(--red-bg); color:var(--red); } .tg-b { background:#dce8f5; color:#2a5a8f; } .tg-y { background:var(--gold-bg); color:var(--gold); }
+  .dtbl { width:100%; table-layout:fixed; border-collapse:collapse; background:#fff; border:1px solid var(--rule-dim); border-radius:5px; overflow:hidden; font-size:12px; }
+  .dtbl td { padding:5px 7px; border-top:1px solid var(--rule-dim); line-height:1.4; vertical-align:middle; }
+  .dtbl tr:first-child td { border-top:0; }
+  .dtbl td:first-child { font-weight:800; color:var(--ink); }
+  .dtbl td:nth-child(2) { color:var(--ink-dim); }
+  .dtbl td:last-child { text-align:right; font-family:'IBM Plex Mono','Microsoft YaHei',monospace; font-weight:800; color:var(--red-dim); }
+
+  .bridge { margin-top:7px; background:#fff; border:1px solid var(--rule-dim); border-radius:6px; padding:7px 9px 6px; }
+  .bh { font-size:12px; font-weight:800; color:var(--ink-dim); margin-bottom:5px; display:flex; justify-content:space-between; }
+  .bh span { font-weight:400; color:var(--ink-ghost); font-size:11px; }
+  .br-r { display:grid; grid-template-columns:70px minmax(0,1fr) 44px; gap:6px; align-items:center; margin-bottom:4px; font-size:12px; }
+  .br-r .k { color:var(--ink-dim); font-weight:700; line-height:1.3; }
+  .br-r .k small { display:block; font-size:11px; font-weight:400; color:var(--ink-ghost); }
+  .br-r .tr { position:relative; height:16px; background:var(--s2); border-radius:3px; }
+  .br-r .tr .a { position:absolute; left:0; top:0; bottom:0; background:#b7c2ce; border-radius:3px 0 0 3px; }
+  .br-r .tr .b { position:absolute; top:0; bottom:0; background:var(--sony); border-radius:0 3px 3px 0; }
+  .br-r .tr .a2 { background:#7f93ad; }
+  .br-r .tr span { position:absolute; top:0; line-height:16px; font-size:11px; font-family:'IBM Plex Mono',monospace; font-weight:700; padding:0 4px; color:#fff; white-space:nowrap; }
+  .br-r .v { text-align:right; font-size:14px; }
+  .src3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin-top:6px; }
+  .src3 > div { border-radius:5px; padding:5px 6px; text-align:center; }
+  .src3 .u { background:#fbeee9; } .src3 .d2 { background:var(--green-bg); }
+  .src3 .v { font-size:15px; line-height:1.2; }
+  .src3 .l { font-size:11px; color:var(--ink-dim); line-height:1.35; }
+  .guide { display:flex; align-items:center; gap:8px; margin-top:6px; background:var(--gold-bg); border-radius:5px; padding:5px 9px; font-size:12px; color:#5e4710; }
+  .guide b { font-family:'IBM Plex Mono',monospace; font-size:13px; color:#4a380c; white-space:nowrap; }
+  .guide .k { font-weight:800; flex:none; }
+  .drv { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:7px; }
+  .drv > div { border-radius:5px; padding:5px 9px; font-size:12px; line-height:1.5; }
+  .drv .up2 { background:var(--green-bg); color:#2c5040; } .drv .dn2 { background:var(--red-bg); color:#7a382d; }
+  .drv b { font-weight:800; }
+  .lev { display:flex; align-items:center; gap:4px; margin-top:6px; flex-wrap:nowrap; }
+  .lev span { flex:1; text-align:center; font-size:12px; font-weight:700; color:var(--ink-2); background:var(--s2); border-radius:4px; padding:4px 2px; white-space:nowrap; }
+  .lev i { font-style:normal; color:var(--ink-ghost); font-size:12px; flex:none; }
+  .lev span.g { background:var(--xbox); color:#fff; }
+  .nl { display:grid; grid-template-columns:minmax(0,1fr) 80px; gap:8px; align-items:center; background:#fff; border:1px solid var(--rule-dim); border-radius:5px; padding:6px 9px; margin-bottom:4px; }
+  .nl .h { font-size:13px; font-weight:800; color:var(--ink); line-height:1.4; }
+  .nl .h .tg { margin-right:5px; vertical-align:1px; }
+  .nl .s { font-size:12px; color:var(--ink-dim); line-height:1.45; margin-top:1px; }
+  .nl .n { text-align:right; }
+  .nl .n .v { font-size:16px; color:var(--red-dim); line-height:1.15; }
+  .nl .n .l { font-size:11px; color:var(--ink-ghost); line-height:1.3; }
+  .tg-g { background:var(--green-bg); color:var(--green); }
+  .per { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin-bottom:8px; }
+  .per > div { background:#fff; border:1px solid var(--rule-dim); border-top:3px solid var(--ink); border-radius:5px; padding:4px 5px; text-align:center; line-height:1.35; }
+  .per b { display:block; font-size:12px; color:var(--ink); }
+  .per span { font-family:'IBM Plex Mono','Microsoft YaHei',monospace; font-size:11px; color:var(--ink-dim); }
+  .per .ps { border-top-color:var(--sony); } .per .xb { border-top-color:var(--xbox); } .per .nt { border-top-color:var(--nin); }
+  .scope { font-size:11px; line-height:1.5; color:var(--ink-ghost); margin:-2px 0 5px; padding-left:2px; }
+  .scope b { color:var(--ink-dim); }
+  .ft { background:var(--ink); color:rgba(255,255,255,.6); padding:10px 16px 11px; font-size:11px; line-height:1.6; text-align:center; }
+  .ft b { color:#fff; letter-spacing:.2em; font-family:'IBM Plex Mono',monospace; }
+  @media(max-width:400px){ .h3n .v{font-size:19px;} .k4 .v{font-size:16px;} }
+
+  .htl4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .htl4::before { left:12.5%; right:12.5%; }
+  .chips2 { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:8px; }
+  .chips2 > div { background:#fff; border:1px solid var(--rule-dim); border-radius:5px; padding:5px 8px; font-size:12px; line-height:1.5; color:var(--ink-dim); }
+  .chips2 b { display:block; font-size:12px; color:var(--ink); }
+
+  .ms { display:grid; grid-template-columns:118px minmax(0,1fr); gap:7px; }
+  .ms-big { background:#fff; border:1px solid var(--rule-dim); border-top:3px solid var(--sony); border-radius:6px; padding:7px 6px; text-align:center; display:flex; flex-direction:column; justify-content:center; }
+  .ms-big .v { font-size:26px; color:var(--sony); line-height:1.1; }
+  .ms-big .l { font-size:11px; color:var(--ink-dim); line-height:1.4; margin-top:2px; }
+  .ms-list { display:grid; gap:4px; }
+  .ms-list > div { background:#fff; border:1px solid var(--rule-dim); border-radius:5px; padding:4px 8px; font-size:12px; line-height:1.45; color:var(--ink-dim); display:flex; justify-content:space-between; gap:6px; }
+  .ms-list b { color:var(--ink); font-family:'IBM Plex Mono','Microsoft YaHei',monospace; white-space:nowrap; }
+  .cut3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+  .cut3 > div { background:#fff; border:1px solid var(--rule-dim); border-top:3px solid var(--red); border-radius:6px; padding:6px 7px 7px; }
+  .cut3 .t { font-size:11px; font-weight:700; color:var(--ink-ghost); font-family:'IBM Plex Mono','Microsoft YaHei',monospace; }
+  .cut3 .n { font-size:13px; font-weight:800; color:var(--ink); line-height:1.35; margin:2px 0 3px; }
+  .cut3 .a { font-size:12px; color:var(--red-dim); font-weight:700; line-height:1.4; }
+  .cut3 .r { font-size:11px; color:var(--ink-dim); line-height:1.45; margin-top:3px; padding-top:3px; border-top:1px dashed var(--rule); }
+
+  .er2 { background:#fff; border:1px solid var(--rule-dim); border-radius:6px; padding:6px 9px; margin-bottom:5px; display:grid; grid-template-columns:minmax(0,1fr) 104px; gap:8px; align-items:center; }
+  .er2 .co { font-size:13px; font-weight:800; color:var(--ink); }
+  .er2 .co i { font-style:normal; font-family:'IBM Plex Mono','Microsoft YaHei',monospace; font-size:11px; font-weight:600; color:var(--ink-ghost); margin-left:5px; }
+  .er2 .why { font-size:12px; line-height:1.5; color:var(--ink-dim); margin-top:1px; }
+  .er2 .nums { display:grid; grid-template-columns:1fr 1fr; gap:4px; text-align:center; }
+  .er2 .nums div { border-radius:4px; padding:3px 2px; }
+  .er2 .nums .u { background:#fbeee9; } .er2 .nums .d { background:var(--green-bg); } .er2 .nums .n { background:var(--s2); }
+  .er2 .nums .v { font-size:14px; line-height:1.2; }
+  .er2 .nums .l { font-size:11px; color:var(--ink-dim); line-height:1.3; }
+
+  .htl5 { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .htl5::before { left:10%; right:10%; }
+  .big2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; margin-bottom:7px; }
+  .big2 > div { background:#fff; border:1px solid var(--rule-dim); border-top:3px solid var(--red); border-radius:6px; padding:6px 8px; text-align:center; }
+  .big2 .v { font-size:24px; color:var(--red-dim); line-height:1.15; }
+  .big2 .l { font-size:11px; color:var(--ink-dim); line-height:1.4; }
+  .vs { display:grid; grid-template-columns:56px minmax(0,1fr) minmax(0,1fr); border:1px solid var(--rule-dim); border-radius:6px; overflow:hidden; background:#fff; font-size:12px; line-height:1.45; }
+  .vs > div { padding:5px 7px; border-top:1px solid var(--rule-dim); }
+  .vs > div:nth-child(-n+3) { border-top:0; }
+  .vs .hd { font-weight:800; color:#fff; text-align:center; font-size:12px; }
+  .vs .hd.ps { background:var(--sony); } .vs .hd.xb { background:var(--xbox); } .vs .hd.k0 { background:var(--ink); }
+  .vs .k { font-weight:800; color:var(--ink-dim); background:var(--s2); }
+  .vs .ps2 { color:var(--ink); } .vs .xb2 { color:var(--ink-dim); }
+  .reason { margin-top:6px; background:var(--gold-bg); border-radius:5px; padding:6px 9px; font-size:12px; line-height:1.55; color:#5e4710; }
+  .reason b { color:#4a380c; }
+  .ne { background:#fff; border:1px solid var(--rule-dim); border-left:4px solid var(--red); border-radius:6px; padding:7px 9px; margin-bottom:5px; }
+  .ne .co { font-size:13px; font-weight:800; color:var(--ink); }
+  .ne .co i { font-style:normal; font-family:'IBM Plex Mono','Microsoft YaHei',monospace; font-size:11px; font-weight:600; color:var(--ink-ghost); margin-left:5px; }
+  .ne .row3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; margin:5px 0; text-align:center; }
+  .ne .row3 div { background:var(--green-bg); border-radius:4px; padding:3px 2px; }
+  .ne .row3 .v { font-size:14px; line-height:1.2; }
+  .ne .row3 .l { font-size:11px; color:var(--ink-dim); line-height:1.3; }
+  .ne ul { list-style:none; font-size:12px; line-height:1.55; color:var(--ink-dim); }
+  .ne li { position:relative; padding-left:10px; }
+  .ne li::before { content:''; position:absolute; left:0; top:8px; width:4px; height:4px; border-radius:50%; background:var(--red); }
+  .ne li b { color:var(--ink); }
+  .k3w { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+  .k3w > div { background:#fff; border:1px solid var(--rule-dim); border-radius:6px; padding:6px 4px 5px; text-align:center; }
+  .k3w .v { font-size:20px; color:var(--red-dim); line-height:1.15; }
+  .k3w .l { font-size:11px; color:var(--ink-dim); line-height:1.35; margin-top:1px; }
+  .cons { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; align-items:center; }
+  .cons .lb { font-size:11px; font-weight:800; color:var(--ink-ghost); margin-right:2px; }
+  .cons span.c { font-size:11px; background:var(--green-bg); color:#2c5040; border-radius:3px; padding:1px 6px; }
+  .src { font-size:11px; color:var(--ink-ghost); margin:6px 0 2px; }
+  .why2 { background:linear-gradient(135deg,#1e3a5f,#263f5e); border-left:4px solid var(--gold); border-radius:5px; padding:8px 11px; color:rgba(255,255,255,.94); font-size:12px; line-height:1.6; }
+  .why2 .t { font-size:13px; font-weight:800; color:#f3cf7a; margin-bottom:3px; }
+  .why2 ol { padding-left:16px; }
+  .why2 b { color:#fff; }
+  .mk2 { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:6px; }
+  .mk2 > div { background:#fff; border:1px solid var(--rule-dim); border-top:3px solid var(--sony); border-radius:6px; padding:5px 8px; font-size:12px; line-height:1.5; color:var(--ink-dim); }
+  .mk2 > div.xb { border-top-color:var(--xbox); }
+  .mk2 b { display:block; color:var(--ink); font-size:12px; }
+</style>
+</head>
+<body>
+<div id="export-toolbar" style="position:fixed;top:10px;right:10px;z-index:9999;font-family:'Microsoft YaHei',sans-serif;user-select:none;">
+  <button id="exp-main" style="background:#c85a4a;color:#fff;border:0;padding:6px 12px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.2);letter-spacing:.05em;">导出长图</button>
+  <div id="exp-panel" style="display:none;margin-top:6px;background:rgba(30,58,95,0.96);padding:8px;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,0.25);">
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      <button data-scale="2" class="exp-btn" style="background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.15);padding:6px 10px;border-radius:3px;font-size:11px;cursor:pointer;font-weight:600;">@2x · 860px</button>
+      <button data-scale="3" class="exp-btn" style="background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.15);padding:6px 10px;border-radius:3px;font-size:11px;cursor:pointer;font-weight:600;">@3x · 1290px（推荐）</button>
+      <button data-scale="4" class="exp-btn" style="background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.15);padding:6px 10px;border-radius:3px;font-size:11px;cursor:pointer;font-weight:600;">@4x · 1720px</button>
+    </div>
+    <div id="exp-status" style="font-size:11px;color:#ffb896;margin-top:6px;line-height:1.3;min-height:14px;"></div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="hero">
+    <div class="br">GAMEPULSE · WEEKLY · W46</div>
+    <h1>端主行业周报 · W46</h1>
+    <div class="mt">2026.11.20 · 周期 11/16–11/22 · 资料截至 11/20</div>
+    <div class="one"><b>GTA6 首日估算约 2,458 万份、23.6 亿美元</b>，四分之三在 PS5，M站 99 分追平史上最高；网易游戏收入罕见下滑，港股单日跌 17.6%。</div>
+  </div>
+
+  <div class="sec" id="s01">
+    <div class="sh"><span class="n">01</span><span class="t">GTA6 发售：首日估算 2,458 万份<em>11/19 · M站 99 追平《时之笛》史上最高</em></span></div>
+    <div class="kc">
+      <div class="kc-lead">销量、口碑同时破纪录，<b>PlayStation 是最大受益平台</b>。</div>
+      <div class="kc-side"><span class="k">销量</span><span>首日收入近 GTA5 首日（8 亿美元）的 3 倍。</span></div>
+      <div class="kc-side"><span class="k">口碑</span><span>媒体、玩家评分均接近满分，争议集中在 30 帧。</span></div>
+      <div class="kc-side"><span class="k">平台</span><span>四分之三在 PS5：装机量大＋索尼营销。</span></div>
+    </div>
+
+    <div class="sub-step"><span class="sn">1</span><span class="stt">销量：首日约 2,458 万份、23.6 亿美元</span></div>
+    <div class="big2">
+      <div><div class="v num">2,458万</div><div class="l">份 · 含预购</div></div>
+      <div><div class="v num">$23.6亿</div><div class="l">收入 · GTA5 首日约 $8 亿</div></div>
+    </div>
+    <div class="pf-bar">
+      <div style="width:75%;background:var(--sony)"><b>PS5 75%</b><i>约 1,844 万份 · $17.7 亿</i></div>
+      <div style="width:25%;background:var(--xbox)"><b>Xbox 25%</b><i>约 615 万份</i></div>
+    </div>
+    <div class="htl htl5">
+      <div><div class="d">10/13</div><div class="dot"></div><div class="v num">608万</div><div class="l">预购</div></div>
+      <div><div class="d">11/11</div><div class="dot"></div><div class="v num">1,031万</div><div class="l">预购</div></div>
+      <div><div class="d">11/17</div><div class="dot"></div><div class="v num">1,588万</div><div class="l">预购</div></div>
+      <div><div class="d">11/19 早</div><div class="dot"></div><div class="v num">1,910万</div><div class="l">首日</div></div>
+      <div class="hot"><div class="d">11/19 晚</div><div class="dot"></div><div class="v num">2,458万</div><div class="l">首日</div></div>
+    </div>
+    <div class="note">以上均为 Sensor Tower 估算（PS／Xbox 数字版，盒装版内仅为下载码）。机构预估：年内收入超 30 亿美元，明年 3 月前约 6,500 万份。</div>
+
+    <div class="sub-step"><span class="sn">2</span><span class="stt">口碑：M站 99 分，追平《时之笛》史上最高</span></div>
+    <div class="k3w">
+      <div><div class="v num">99</div><div class="l">M站 · 150 篇</div></div>
+      <div><div class="v num">4.87</div><div class="l">PS商店 · 10.9万评</div></div>
+      <div><div class="v num">331万</div><div class="l">Twitch 观看峰值</div></div>
+    </div>
+    <div class="cons"><span class="lb">争议</span><span class="c">主机仅 30 帧</span><span class="c">Series S 约 720p 掉帧</span><span class="c">日版审查</span><span class="c">PSN 发售夜故障</span></div>
+
+    <div class="sub-step"><span class="sn">3</span><span class="stt">平台：75% 在 PS5，Xbox 营销不提游戏名</span></div>
+    <div class="why2">
+      <div class="t">为什么 PS5 占四分之三</div>
+      <ol>
+        <li><b>装机量更大：</b>PS5 累计出货已破 1 亿台。</li>
+        <li><b>索尼买了营销权：</b>据彭博 5 月报道，Take-Two CEO 提及与索尼的营销合作（条款未公开）；游戏本身两边同日、同价、同内容。</li>
+      </ol>
+    </div>
+    <div class="mk2">
+      <div><b>PlayStation：点名营销</b>预告片标“PS5 实机”，GTA6 主题手柄、开机画面</div>
+      <div class="xb"><b>Xbox：只能暗示</b>鳄鱼主机“去佛罗里达”，Eurogamer 推测受协议限制</div>
+    </div>
+    <div class="note">硬件带动：PS5 Pro 在韩国、瑞士等地售罄加价；美国 10 月 Xbox 硬件金额 +42%，主要靠涨价（台数 +10%）。</div>
+  </div>
+
+  <div class="sec" id="s02">
+    <div class="sh"><span class="n">02</span><span class="t">财报：网易游戏少见下滑<em>11/19 发布</em></span></div>
+    <div class="ne">
+      <div class="co">网易<i>Q3 · 7–9月 · 人民币</i></div>
+      <div class="row3">
+        <div><div class="v num dn">−1.7%</div><div class="l">游戏收入 229亿</div></div>
+        <div><div class="v num dn">69%</div><div class="l">毛利率 · 环比降</div></div>
+        <div><div class="v num dn">−17.6%</div><div class="l">港股 11/20 收盘</div></div>
+      </div>
+      <ul>
+        <li><b>新品空窗：</b>前两季 +6.9%、+9.7%，本季转负</li>
+        <li><b>短剧分流：</b>丁磊称短剧对游戏“短期内确实会有影响”</li>
+        <li><b>押注明年：</b>《无限大》2027/1/15 上线，预约 2,700 万</li>
+      </ul>
+    </div>
+    <div class="er2" style="grid-template-columns:minmax(0,1fr) 126px"><div><div class="co">育碧<i>上半财年 · 4–9月 · 欧元</i></div><div class="why">净亏 2.5 亿欧元；同周裁 166 人，半年减员约 1,100 人；生成式 AI 团队独立成子公司</div></div><div class="nums"><div class="d"><div class="v num dn">−16.5%</div><div class="l">净预订</div></div><div class="d"><div class="v num dn">€6.45亿</div><div class="l">净预订额</div></div></div></div>
+  </div>
+
+  <div class="sec" id="s03">
+    <div class="sh"><span class="n">03</span><span class="t">其他新闻速览</span></div>
+    <div class="nl"><div><div class="h"><span class="tg tg-r">TGA</span>《影之刃零》入围 TGA 年度游戏</div><div class="s">六强：GTA6、生化危机：安魂曲、控制：共振、007、时之笛、影之刃零</div></div><div class="n"><div class="v num">5项</div><div class="l">提名</div></div></div>
+    <div class="nl"><div><div class="h"><span class="tg tg-b">索尼</span>索尼第一方 11 年来首无年度提名</div><div class="s">自 2015 年《血源》起连续入围的纪录中断；单项仍有《金刚狼》等入围</div></div><div class="n"><div class="v num">0</div><div class="l">年度提名</div></div></div>
+    <div class="nl"><div><div class="h"><span class="tg tg-y">裁员</span>《文明》开发商 Firaxis 裁员 1/3</div><div class="s">Take-Two 旗下；工作室主管离任（彭博）</div></div><div class="n"><div class="v num">60人</div><div class="l">约 1/3</div></div></div>
+    <div class="nl"><div><div class="h"><span class="tg tg-g">监管</span>索尼英国胜诉，土耳其另起调查</div><div class="s">英国法庭未认定 PS 商店数字定价违法；土耳其查商店抽成</div></div><div class="n"><div class="v num">£20亿</div><div class="l">索赔被驳回</div></div></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+(function(){
+  const tb=document.getElementById('export-toolbar'),mb=document.getElementById('exp-main'),pn=document.getElementById('exp-panel'),st=document.getElementById('exp-status'),bs=document.querySelectorAll('.exp-btn'),pg=document.querySelector('.page');
+  mb.addEventListener('click',()=>pn.style.display=(pn.style.display==='none'?'block':'none'));
+  document.addEventListener('click',e=>{if(!tb.contains(e.target))pn.style.display='none';});
+  function ss(t,err){st.textContent=t;st.style.color=err?'#ff8080':'#ffb896';}
+  function lk(l){bs.forEach(b=>b.disabled=l);mb.disabled=l;}
+  const frame=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  async function ex(s){
+    if(typeof html2canvas==='undefined'){ss('html2canvas未加载',true);return;}
+    lk(true);ss('渲染中…@'+s+'x');tb.style.visibility='hidden';
+    const old={w:pg.style.width,mw:pg.style.maxWidth};
+    try{
+      pg.style.width='430px';pg.style.maxWidth='none';
+      if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+      await frame();
+      const c=await html2canvas(pg,{scale:s,backgroundColor:'#f4f6f9',useCORS:true,logging:false,width:430,height:pg.scrollHeight,windowWidth:430});
+      ss('生成PNG…');
+      await new Promise((res,rej)=>c.toBlob(b=>{
+        if(!b){rej(new Error('PNG生成失败'));return;}
+        const u=URL.createObjectURL(b),a=document.createElement('a'),baseName=(document.title||'Briefing').replace(/[\s·\/\\:\*\?"<>\|]/g,'_');
+        a.href=u;a.download=baseName+'_'+s+'x.png';document.body.appendChild(a);a.click();document.body.removeChild(a);
+        setTimeout(()=>URL.revokeObjectURL(u),1e3);res();
+      },'image/png'));
+      ss('✓@'+s+'x已导出');
+    }catch(e){ss('失败:'+e.message,true);}
+    finally{pg.style.width=old.w;pg.style.maxWidth=old.mw;tb.style.visibility='visible';lk(false);}
+  }
+  bs.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();ex(parseInt(b.dataset.scale,10));}));
+})();
+</script>
+</body>
+</html>
